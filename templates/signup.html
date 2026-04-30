@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up - MedAssist</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'logo.png' %}">
+
+    <style>
+        /* SAME BACKGROUND */
+        body {
+            background: linear-gradient(135deg, #ebeef3, #e0f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* CARD */
+        .signup-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(249, 226, 248, 0.9);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        /* Accent */
+        .accent {
+            height: 4px;
+            background: #fda4af;
+            margin: 10px 0 20px;
+            border-radius: 10px;
+        }
+
+        /* TEXT FIX (IMPORTANT) */
+        label {
+            color: #000;
+            font-weight: 600;
+        }
+
+        input, select {
+            color: #000;
+            background: #ffffff;
+            border: 1px solid #ccc;
+        }
+
+        input::placeholder {
+            color: #555;
+        }
+
+        /* Password toggle */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 10px;
+            top: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Strength */
+        .strength {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .weak { color: red; }
+        .medium { color: orange; }
+        .strong { color: green; }
+
+        /* Button */
+        button {
+            background: #60a5fa;
+        }
+
+        button:hover {
+            background: #3b82f6;
+        }
+
+        /* Links */
+        a {
+            color: #1f2125;
+        }
+
+        a:hover {
+            color: #2563eb;
+        }
+
+        .error-msg {
+            color: red;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="signup-card">
+
+    <!-- Logo -->
+    <div style="text-align:center; margin-bottom:10px;">
+        <img src="{% static 'logo.png' %}" width="70">
+    </div>
+
+    <h2>📝 Create Account</h2>
+    <div class="accent"></div>
+
+    {% if error %}
+        <p class="error-msg">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" onsubmit="return validateForm()">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <label>Username:</label>
+        <input type="text" name="username" id="username" placeholder="Enter username" required>
+
+        <!-- Password -->
+        <label>Password:</label>
+        <div class="password-wrapper">
+            <input type="password" name="password" id="password" placeholder="Enter password" required onkeyup="checkStrength()">
+            <span class="toggle-eye" onclick="togglePassword()">👁</span>
+        </div>
+
+        <div id="strengthText" class="strength"></div>
+
+        <!-- Confirm Password -->
+        <label>Confirm Password:</label>
+        <input type="password" id="confirm_password" placeholder="Re-enter password" required>
+
+        <!-- Role -->
+        <label>Register as:</label>
+        <select name="role">
+            <option value="patient">Patient</option>
+            <option value="doctor">Doctor</option>
+        </select>
+
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <a href="/">Already have an account? Login</a>
+
+</div>
+
+<script>
+function togglePassword() {
+    let pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function checkStrength() {
+    let password = document.getElementById("password").value;
+    let strengthText = document.getElementById("strengthText");
+
+    if (password.length < 4) {
+        strengthText.innerHTML = "Weak password";
+        strengthText.className = "strength weak";
+    } else if (password.length < 8) {
+        strengthText.innerHTML = "Medium strength";
+        strengthText.className = "strength medium";
+    } else {
+        strengthText.innerHTML = "Strong password";
+        strengthText.className = "strength strong";
+    }
+}
+
+function validateForm() {
+    let pass = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm_password").value;
+
+    if (pass !== confirm) {
+        alert("Passwords do not match!");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>

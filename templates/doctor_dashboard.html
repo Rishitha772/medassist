@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'logo.png' %}">
+
+    <style>
+        /* SAME BACKGROUND AS LOGIN */
+        body {
+            background: linear-gradient(135deg, #ebeef3, #e0f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* SAME CARD STYLE */
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(249, 226, 248, 0.9);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        /* Accent line */
+        h2::after {
+            content: "";
+            display: block;
+            height: 4px;
+            width: 100%;
+            background: #fda4af;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        /* Button */
+        button {
+            background: #60a5fa;
+        }
+
+        button:hover {
+            background: #3b82f6;
+        }
+
+        /* Links */
+        a {
+            color: #1f2125;
+        }
+
+        a:hover {
+            color: #2563eb;
+        }
+
+        /* Profile card styling */
+        .profile-card {
+            background: rgba(255,255,255,0.6);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align:center;
+            color: #000;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Logo -->
+    <div style="text-align:center; margin-bottom:10px;">
+        <img src="{% static 'logo.png' %}" width="70">
+    </div>
+
+    <h2>👨‍⚕️ Doctor Dashboard</h2>
+
+    <!-- EMERGENCY ALERT (ADDED) -->
+    {% if emergency_count > 0 %}
+    <div style="
+        background:#fee2e2;
+        color:#7f1d1d;
+        padding:10px;
+        border-radius:10px;
+        text-align:center;
+        margin-bottom:15px;
+        font-weight:600;
+    ">
+        🚨 {{ emergency_count }} Emergency Patient(s) Waiting!
+    </div>
+    {% endif %}
+
+    <!-- Doctor Profile Card -->
+    <div class="profile-card">
+        <h3>{{ doctor.name }}</h3>
+        <p><strong>Expertise:</strong> {{ doctor.specialization }}</p>
+        <p><strong>Education:</strong> {{ doctor.education }}</p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="display:flex; flex-direction:column; gap:10px;">
+
+        <a href="/queue/">
+            <button>📊 View Live Queue</button>
+        </a>
+
+        <a href="/completed/">
+            <button>📋 Completed Patients</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

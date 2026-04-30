@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Completed Patients</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+<h2>✅ Completed Patients</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Symptom</th>
+        <th>Priority</th>
+        <th>Time</th>
+    </tr>
+
+    {% for p in patients %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.symptom }}</td>
+        <td>{{ p.priority }}</td>
+        <td>{{ p.booking_time }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<div style="margin-top:20px; display:flex; gap:10px; justify-content:center;">
+
+    <a href="/doctor-dashboard/">
+        <button>⬅ Doctor Dashboard</button>
+    </a>
+
+    <a href="/queue/">
+        <button>📊 Live Queue</button>
+    </a>
+
+</div>
+
+</body>
+</html>

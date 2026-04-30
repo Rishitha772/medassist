@@ -1,0 +1,261 @@
+ {% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MedAssist | Smart Healthcare</title>
+
+    <!-- 🏥 Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'logo.png' %}">
+    <link rel="shortcut icon" href="{% static 'logo.png' %}">
+
+    <style>
+        /* BACKGROUND */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f7fb;
+        }
+
+        /* ☰ MENU ICON */
+        .menu-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+
+            font-size: 26px;
+            cursor: pointer;
+
+            background: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        /* 📂 MENU DROPDOWN */
+        .menu {
+            position: fixed;
+            top: 60px;
+            right: 20px;
+
+            background: white;
+            width: 220px;
+
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+            display: none;
+            flex-direction: column;
+
+            overflow: hidden;
+            z-index: 999;
+        }
+
+        .menu a {
+            padding: 12px;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            display: block;
+        }
+
+        .menu a:hover {
+            background: #f3f4f6;
+        }
+
+        .menu hr {
+            margin: 5px 0;
+            border: none;
+            border-top: 1px solid #eee;
+        }
+
+        /* 📦 MAIN LAYOUT */
+        .main-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* 🟡 LEFT PANEL */
+        .left-panel {
+            width: 50%;
+            background: linear-gradient(135deg, #facc15, #f59e0b);
+            color: #1e293b;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            padding: 40px;
+        }
+
+        .logo {
+            width: 60px;
+            margin-bottom: 10px;
+        }
+
+        .left-panel h1 {
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .left-panel p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .hero-img {
+            width: 200px;
+            margin-top: 20px;
+        }
+
+        /* RIGHT PANEL */
+        .right-panel {
+            width: 50%;
+            background: #ffffff;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            padding: 60px;
+        }
+
+        .right-panel h2 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* CARD */
+        .card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            text-decoration: none;
+            padding: 20px;
+            border-radius: 12px;
+
+            margin-bottom: 20px;
+
+            transition: 0.3s;
+        }
+
+        /* PATIENT CARD */
+        .patient {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* DOCTOR CARD */
+        .doctor {
+            background: #e0f2fe;
+            color: #1e40af;
+        }
+
+        .icon {
+            font-size: 30px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .left-panel, .right-panel {
+                width: 100%;
+                height: auto;
+            }
+
+            .right-panel {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ☰ MENU BUTTON -->
+<div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+<!-- 📂 DROPDOWN MENU -->
+<div id="menu" class="menu">
+    <a href="{% url 'home' %}">🏠 Home</a>
+    <a href="{% url 'login' %}">🔐 Login</a>
+    <a href="{% url 'signup' %}">📝 Signup</a>
+
+    <hr>
+
+    <a href="{% url 'booking' %}">📋 Book Appointment</a>
+    <a href="{% url 'queue' %}">📊 Live Queue</a>
+
+    <hr>
+
+    <a href="{% url 'doctor_dashboard' %}">👨‍⚕️ Dashboard</a>
+    <a href="{% url 'completed' %}">📁 Records</a>
+</div>
+
+<div class="main-container">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+        <img src="{% static 'logo.png' %}" class="logo">
+
+        <h1>MedAssist</h1>
+        <p>Smart Patient Queue Management System</p>
+
+        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966480.png" class="hero-img">
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+        <h2>Identify your role</h2>
+        <p class="subtitle">Choose how you want to continue</p>
+
+        <!-- 👤 PATIENT -->
+        <a href="{% url 'login' %}" class="card patient">
+            <div class="icon">🤒</div>
+            <div>
+                <h3>I'm a Patient</h3>
+                <p>Book appointments and track your queue status</p>
+            </div>
+        </a>
+
+        <!-- 👨‍⚕️ DOCTOR -->
+        <a href="{% url 'login' %}" class="card doctor">
+            <div class="icon">👨‍⚕️</div>
+            <div>
+                <h3>I'm a Doctor</h3>
+                <p>Manage patients and control the live queue</p>
+            </div>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ⚙️ JS -->
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("menu");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

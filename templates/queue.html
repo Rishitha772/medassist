@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MedAssist - Live Queue</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'logo.png' %}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Logo -->
+    <div style="text-align:center;">
+        <img src="{% static 'logo.png' %}" width="70">
+    </div>
+
+    <h2>🏥 Live Patient Queue</h2>
+
+    <!-- ⏱ Live Clock -->
+    <p style="text-align:center;" id="clock"></p>
+
+    <!--  Stats -->
+    <div style="display:flex; justify-content:space-around; margin-bottom:15px;">
+        <div>👥 Total: {{ queue|length }}</div>
+
+        <!-- FIXED EMERGENCY COUNT -->
+        <div>
+            🚨 Emergency: {{ emergency_count }}
+        </div>
+    </div>
+
+    <!--  Search -->
+    <input type="text" id="searchInput" placeholder="🔍 Search patient..." onkeyup="searchTable()">
+
+    <div class="table-wrapper">
+
+        {% if queue %}
+        <table id="queueTable">
+            <tr>
+                <th>Name</th>
+                <th>Priority</th>
+                <th>Temp</th>
+                <th>Duration</th>
+                <th>Symptoms</th>
+                <th>Wait</th>
+            </tr>
+
+            {% for item in queue %}
+            <tr>
+                <td>{{ item.patient.name }}</td>
+
+                <td>
+                    {% if item.patient.priority == 5 %}
+                        <span class="badge badge-emergency">Emergency</span>
+                    {% elif item.patient.priority >= 3 %}
+                        <span class="badge badge-high">High</span>
+                    {% else %}
+                        <span class="badge badge-normal">Normal</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if item.patient.temperature == 0 %}
+                        N/A
+                    {% else %}
+                        {{ item.patient.temperature }}°F
+                    {% endif %}
+                </td>
+
+                <td>{{ item.patient.duration }} d</td>
+
+                <td>
+                    {{ item.patient.symptom }}
+                    {% if item.patient.other_symptoms %}
+                        , {{ item.patient.other_symptoms }}
+                    {% endif %}
+                </td>
+
+                <!-- FIXED WAIT DISPLAY -->
+                <td>
+                    {% if item.patient.priority == 5 %}
+                        0 mins
+                    {% else %}
+                        {{ item.wait }} mins
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p style="text-align:center;">🚫 No patients in queue</p>
+        {% endif %}
+
+    </div>
+
+    <!-- 🔘 Buttons -->
+    <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+
+        <form action="/next/" method="POST" style="flex:1;">
+            {% csrf_token %}
+            <button type="submit">➡️ Next Patient</button>
+        </form>
+
+        <button onclick="location.reload()" style="flex:1;">🔄 Refresh</button>
+
+    </div>
+
+    <!-- Navigation -->
+    <div style="margin-top:15px; display:flex; gap:10px; justify-content:center;">
+
+        <a href="/doctor-dashboard/">
+            <button>⬅ Doctor Dashboard</button>
+        </a>
+
+        <a href="/completed/">
+            <button>📋 Completed Patients</button>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- JS FEATURES -->
+<script>
+    // Smooth clock
+    setInterval(() => {
+        document.getElementById("clock").innerText =
+            "⏰ " + new Date().toLocaleTimeString();
+    }, 1000);
+
+    // Search filter
+    function searchTable() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let rows = document.querySelectorAll("#queueTable tr");
+
+        rows.forEach((row, index) => {
+            if (index === 0) return;
+            let name = row.cells[0].innerText.toLowerCase();
+            row.style.display = name.includes(input) ? "" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>

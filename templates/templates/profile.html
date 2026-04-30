@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile - MedAssist</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ebeef3, #e0f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(249, 226, 248, 0.9);
+            padding: 30px;
+            border-radius: 16px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        label {
+            color: #000;
+            font-weight: 600;
+        }
+
+        input {
+            background: #fff;
+            color: #000;
+        }
+
+        button {
+            background: #60a5fa;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>👤 Complete Your Profile</h2>
+
+    <!-- 📝 PROFILE FORM -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name:</label>
+        <input type="text" name="full_name" value="{{ user_data.full_name }}">
+
+        <label>Age:</label>
+        <input type="number" name="age" value="{{ user_data.age }}">
+
+        <label>Phone:</label>
+        <input type="text" name="phone" value="{{ user_data.phone }}">
+
+        {% if user_data.role == "doctor" %}
+            <label>Specialization:</label>
+            <input type="text" name="specialization" value="{{ user_data.specialization }}">
+
+            <label>Education:</label>
+            <input type="text" name="education" value="{{ user_data.education }}">
+        {% endif %}
+
+        <button type="submit">💾 Save Profile</button>
+    </form>
+
+    <hr>
+
+    <!-- 📊 DISPLAY PROFILE -->
+    <h3>Your Details</h3>
+
+    <p><b>Name:</b> {{ user_data.full_name }}</p>
+    <p><b>Age:</b> {{ user_data.age }}</p>
+    <p><b>Phone:</b> {{ user_data.phone }}</p>
+
+    {% if user_data.role == "doctor" %}
+        <p><b>Specialization:</b> {{ user_data.specialization }}</p>
+        <p><b>Education:</b> {{ user_data.education }}</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
